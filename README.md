@@ -1,5 +1,7 @@
 # Alfa-Bank RBS checkout adapter
 
+This is a free, open-source 1sell module under the [MIT License](LICENSE). Install the exact trusted wheel for the intended shop in a test 1sell installation. The bundled transport is loopback-only and has passed synthetic acceptance. A real provider profile requires separate external acceptance before use.
+
 [Русский](README.ru.md)
 
 `onesell-checkout-alfabank` is a test-only implementation of `checkout-adapter/v1`. Its installed entry point is `onesell.checkout.payment.v1:alfabank`. The current profile covers single-stage card payments in RUB and full and partial refunds. The buyer's card details stay on the bank form.

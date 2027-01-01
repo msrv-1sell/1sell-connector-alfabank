@@ -14,11 +14,11 @@ target="$workspace/installed"
 mkdir "$source_dir" "$target"
 
 git -C "$repo" archive HEAD | tar -xf - -C "$source_dir"
-find "$source_dir/pyproject.toml" "$source_dir/src" -type f -exec chmod 600 {} +
+find "$source_dir/pyproject.toml" "$source_dir/LICENSE" "$source_dir/src" -type f -exec chmod 600 {} +
 export SOURCE_DATE_EPOCH=1798675200 PYTHONHASHSEED=0 PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 "$python" -m pip wheel --no-build-isolation --no-index --no-deps -w "$wheel_dir" "$source_dir"
 wheel="$wheel_dir/onesell_checkout_alfabank-0.1.0-py3-none-any.whl"
-expected=677dfe69c1d20542550bbc7d418cb61aa36694f9d42cfd682215c2e646fa118f
+expected=a06553c67a6c8adb8ddf86936b5f4e54678b054184b454a0055da1ea055599e0
 printf '%s  %s\n' "$expected" "$wheel" | sha256sum --strict -c -
 "$python" -m pip install --no-index --no-deps --no-compile --target "$target" "$wheel"
 if unshare -Urn true 2>/dev/null; then

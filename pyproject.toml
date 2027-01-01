@@ -3,6 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
+license = "MIT"
+license-files = ["LICENSE"]
 name = "onesell-checkout-alfabank"
 version = "0.1.0"
 description = "Isolated Alfa-Bank RBS checkout-adapter/v1 transport for 1sell"
